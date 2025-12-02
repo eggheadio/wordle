@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  /* Background */
+  --bg-main: #FDF6E3;
+  --bg-secondary: #FFFFFF;
+
+  /* Brand */
+  --primary: #FF9F43;
+  --accent-blue: #54A0FF;
+  --accent-purple: #5F27CD;
+
+  /* Text */
+  --text-dark: #2C3A47;
+
+  /* Tiles */
+  --tile-correct: #6AAA64;
+  --tile-present: #C9B458;
+  --tile-absent: #787C7E;
+  --tile-default: #FFFFFF;
+  --tile-border: #D3D6DA;
+
+  /* UI */
+  --shadow: 0px 4px 0px rgba(0,0,0,0.15);
+}
+
+@theme inline {
+  --color-bg-main: var(--bg-main);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-primary: var(--primary);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-text-dark: var(--text-dark);
+  --color-tile-correct: var(--tile-correct);
+  --color-tile-present: var(--tile-present);
+  --color-tile-absent: var(--tile-absent);
+  --color-tile-default: var(--tile-default);
+  --color-tile-border: var(--tile-border);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-dark);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* Prevent zoom on double tap */
+button, input {
+  touch-action: manipulation;
+}
+
+/* 3D Button style */
+.btn-3d {
+  box-shadow: 0px 4px 0px rgba(0,0,0,0.2);
+  transition: all 0.1s ease;
+}
+
+.btn-3d:active {
+  box-shadow: 0px 2px 0px rgba(0,0,0,0.2);
+  transform: translateY(2px);
+}
+
+/* Tile flip animation */
+@keyframes flip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.tile-flip {
+  animation: flip 0.5s ease-in-out;
+}
+
+/* Bounce animation for correct guess */
+@keyframes bounce {
+  0%, 20% { transform: translateY(0); }
+  40% { transform: translateY(-30px); }
+  50% { transform: translateY(5px); }
+  60% { transform: translateY(-15px); }
+  80% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+.tile-bounce {
+  animation: bounce 0.5s ease;
+}
+
+/* Shake animation for invalid word */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.row-shake {
+  animation: shake 0.5s ease;
+}
+
+/* Pop animation for letter entry */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.tile-pop {
+  animation: pop 0.1s ease;
+}
+
+/* Confetti container */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
